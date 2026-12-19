@@ -55,6 +55,7 @@ export default function App() {
   const [scores, setScores] = useState(() => load('nb_scores', { pre: null, post: null }));
   const [saved, setSaved] = useState(() => load('nb_saved', null));
   const [postSlidesSeen, setPostSlidesSeen] = useState(false);
+  const [postReady, setPostReady] = useState(false);
 
   useEffect(() => localStorage.setItem('nb_user', JSON.stringify(user)), [user]);
   useEffect(() => localStorage.setItem('nb_order', JSON.stringify(order)), [order]);
@@ -164,7 +165,19 @@ export default function App() {
           <PostSlides onNext={() => setPostSlidesSeen(true)} />
         )}
 
-        {tab === 'post' && postSlidesSeen && (
+        {tab === 'post' && postSlidesSeen && !postReady && (
+          <div className="card">
+            <h3>แบบทดสอบหลังเรียน</h3>
+            <p className="muted">วัดผลหลังเรียนจบแล้ว</p>
+            <div className="center">
+              <button className="btn primary wide" onClick={() => setPostReady(true)}>
+                เริ่มทำแบบทดสอบหลังเรียน ✅
+              </button>
+            </div>
+          </div>
+        )}
+
+        {tab === 'post' && postSlidesSeen && postReady && (
           <QuizGate
             which="post"
             order={order}
