@@ -65,7 +65,6 @@ export default function App() {
     return (
       <>
         <SceneBg scene="login" />
-        <BgMusic />
         <Login onLogin={setUser} />
       </>
     );
@@ -88,7 +87,6 @@ export default function App() {
   return (
     <div className="page">
       <SceneBg scene={SCENE_OF_TAB[tab] ?? 'login'} />
-      <BgMusic />
       <header className="top">
         <div className="brand">
           <span className="brand-icon">📚</span>
@@ -245,7 +243,7 @@ function Login({ onLogin }) {
 /* ======================= Quiz gate (order + intro + quiz + result) ======================= */
 const BG_VIDEO_ID = 'OwwIloH7Ppk';
 
-function BgMusic() {
+export function BgMusic() {
   const [kick, setKick] = useState(0);
 
   useEffect(() => {
