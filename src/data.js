@@ -34,9 +34,9 @@ export const PROBLEMS = [
 
 // ---------- เนื้อหา: สไลด์ (Google Drive file id) ----------
 export const SLIDES = [
-  { title: 'สไลด์ 1: นโยบายเศรษฐกิจ', id: '1RdgX-i59LFsJBM4AAL3PcuxULbHMJflP' },
-  { title: 'สไลด์ 2: ยุคก่อนต้มยำกุ้ง', id: '1mZBTO9OEu6xPhrK7MvX5siGDhcPdZFzQ' },
-  { title: 'สไลด์ 3: ยุคหลังต้มยำกุ้ง', id: '13bdgSyUsLLVtYVxQxDVd1tO9N18I24mM' },
+  { title: 'สไลด์ 1: นโยบายเศรษฐกิจ', id: '1EhILuSaI1-3T7nT_N1pCxbLI9K6A9h2j' },
+  { title: 'สไลด์ 2: ยุคก่อนต้มยำกุ้ง', id: '1EhILuSaI1-3T7nT_N1pCxbLI9K6A9h2j' },
+  { title: 'สไลด์ 3: ยุคหลังต้มยำกุ้ง', id: '1EhILuSaI1-3T7nT_N1pCxbLI9K6A9h2j' },
 ];
 
 // ---------- เนื้อหา: เพิ่มเติม [TODO] ----------
