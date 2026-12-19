@@ -12,7 +12,7 @@ const TABS = [
 
 const SUBS = [
   ['econ', '💰', 'นโยบายเศรษฐกิจ'],
-  ['problems', '🛠️', 'แก้ปัญหาเศรษฐกิจ'],
+  ['problems', '🛠️', 'แก้ปัญหาน้ำเน่าเสียในคลองแสนแสบ'],
   ['slides', '📊', 'สไลด์'],
   ['extra', '➕', 'เพิ่มเติม'],
 ];
@@ -84,7 +84,7 @@ export default function App() {
         <div className="brand">
           <span className="brand-icon">📚</span>
           <div>
-            <h1>นโยบายรัฐ</h1>
+            <h1>คลองแสนแสบ</h1>
             <p>ม.6 · สังคมศึกษา 5</p>
           </div>
         </div>
@@ -210,7 +210,7 @@ function Login({ onLogin }) {
       <form className="login-card" onSubmit={submit}>
         <div className="login-hero">
           <div className="emoji">📚🏛️</div>
-          <h2>นโยบายรัฐ</h2>
+          <h2>คลองแสนแสบ</h2>
           <p>บทเรียนออนไลน์ วิชาสังคมศึกษา 5 · มัธยมศึกษาปีที่ 6</p>
         </div>
 
@@ -461,7 +461,7 @@ function ResultCard({ label, score, total, compact, onNext, nextLabel }) {
 
 /* ======================= Content ======================= */
 function Content({ sub, setSub, quizActive, order, setOrder, scores, setScores, setQuizActive }) {
-  const [slide, setSlide] = useState(0);
+  const deck = SLIDES[0];
 
   return (
     <div>
@@ -511,28 +511,17 @@ function Content({ sub, setSub, quizActive, order, setOrder, scores, setScores, 
       {sub === 'slides' && (
         <section className="card">
           <SectionTitle icon="📊" title="สื่อสไลด์นำเสนอ" />
-          <div className="slide-tabs">
-            {SLIDES.map((s, idx) => (
-              <button
-                key={s.id}
-                className={slide === idx ? 'slide-btn on' : 'slide-btn'}
-                onClick={() => setSlide(idx)}
-              >
-                {s.title}
-              </button>
-            ))}
-          </div>
           <div className="slide-frame">
             <iframe
-              key={SLIDES[slide].id}
-              title={SLIDES[slide].title}
-              src={`https://drive.google.com/file/d/${SLIDES[slide].id}/preview`}
+              key={deck.id}
+              title={deck.title}
+              src={`https://drive.google.com/file/d/${deck.id}/preview`}
               allow="autoplay"
               allowFullScreen
             />
           </div>
           <p className="center">
-            <a href={`https://drive.google.com/file/d/${SLIDES[slide].id}/view`} target="_blank" rel="noreferrer">
+            <a href={`https://drive.google.com/file/d/${deck.id}/view`} target="_blank" rel="noreferrer">
               เปิดสไลด์ในแท็บใหม่ ↗
             </a>
           </p>
