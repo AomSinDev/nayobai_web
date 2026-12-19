@@ -88,7 +88,7 @@ export default function App() {
           <span className="brand-icon">📚</span>
           <div>
             <h1>คลองแสนแสบ</h1>
-            <p>ม.6 · สังคมศึกษา 5</p>
+            <p>ม.4 · สังคมศึกษา</p>
           </div>
         </div>
         <div className="top-right">
