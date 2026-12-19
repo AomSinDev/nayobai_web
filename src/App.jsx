@@ -624,8 +624,8 @@ function Game() {
 
   return (
     <section className="card">
-      <SectionTitle icon="🎮" title="เกมจับคู่นโยบายรัฐ" />
-      <p className="muted center">เลือกนโยบายทางซ้าย แล้วเลือกคำอธิบายที่ตรงกันทางขวา</p>
+      <SectionTitle icon="🎮" title="คลองเเสนเเสบ" />
+      <p className="muted center">เลือกคำเหตุการณ์ซ้าย แล้วเลือกคำอธิบายที่ตรงกันทางขวา</p>
 
       <div className="game-stats">
         <span>✅ จับคู่แล้ว {matched.length}/{GAME_PAIRS.length}</span>
