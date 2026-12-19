@@ -552,3 +552,51 @@ h1, h2, h3, h4 { font-family: 'Trirong', serif; letter-spacing: 0.3px; }
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* การ์ดหัวข้อแก้ปัญหา: ปรับให้ดูเป็นโทนรัชกาลที่ 3 */
+.problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.topic {
+  position: relative;
+  background: linear-gradient(160deg, #fffaf0 0%, #f7ecd0 100%);
+  border: 1px solid #d9b966;
+  border-left: 5px solid #7a2418;
+  border-radius: 14px;
+  padding: 18px 20px 18px 22px;
+  box-shadow: 0 8px 18px -12px rgba(43, 29, 18, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.topic::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(201, 162, 39, 0.45);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.topic:hover { transform: translateY(-3px); box-shadow: 0 14px 24px -14px rgba(43, 29, 18, 0.6); }
+.topic h4 {
+  font-family: 'Trirong', serif;
+  font-size: 19px;
+  color: #4a2611;
+  margin-right: 46px;
+}
+.topic p { color: #5a4630; line-height: 1.7; margin-top: 8px; }
+.topic.t0, .topic.t1, .topic.t2, .topic.t3 { border-left-color: #7a2418; }
+.topic:nth-child(2n) { border-left-color: #1f5c4a; }
+.topic:nth-child(3n) { border-left-color: #b8860b; }
+.topic-no {
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #a0412a, #7a2418 70%);
+  border: 2px solid #c9a227;
+  color: #f3d27a;
+  font-family: 'Trirong', serif;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 3px 8px -3px #00000080;
+}
