@@ -61,7 +61,14 @@ export default function App() {
   useEffect(() => localStorage.setItem('nb_scores', JSON.stringify(scores)), [scores]);
   useEffect(() => localStorage.setItem('nb_saved', JSON.stringify(saved)), [saved]);
 
-  if (!user) return <Login onLogin={setUser} />;
+  if (!user)
+    return (
+      <>
+        <SceneBg scene="login" />
+        <BgMusic />
+        <Login onLogin={setUser} />
+      </>
+    );
 
   // ไปหน้าอื่น (ปิดการเปลี่ยนหน้าระหว่างทำแบบทดสอบ)
   function go(nextTab, nextSub = 'econ') {
@@ -80,6 +87,8 @@ export default function App() {
 
   return (
     <div className="page">
+      <SceneBg scene={SCENE_OF_TAB[tab] ?? 'login'} />
+      <BgMusic />
       <header className="top">
         <div className="brand">
           <span className="brand-icon">📚</span>
@@ -234,27 +243,68 @@ function Login({ onLogin }) {
 }
 
 /* ======================= Quiz gate (order + intro + quiz + result) ======================= */
+const BG_VIDEO_ID = 'OwwIloH7Ppk';
+
+function BgMusic() {
+  const [on, setOn] = useState(true);
+  const [kick, setKick] = useState(0);
+
+  useEffect(() => {
+    // เบราว์เซอร์จะยอมให้มีเสียงหลังจากผู้ใช้คลิกหรือแตะหน้าจอครั้งแรกเท่านั้น
+    const onFirstTouch = () => setKick((k) => k + 1);
+    window.addEventListener('pointerdown', onFirstTouch, { once: true });
+    window.addEventListener('keydown', onFirstTouch, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', onFirstTouch);
+      window.removeEventListener('keydown', onFirstTouch);
+    };
+  }, []);
+
+  return (
+    <div className="bgm">
+      <button className="bgm-btn" onClick={() => setOn((v) => !v)}>
+        {on ? '🔇 ปิดเพลงพื้นหลัง' : '🎵 เปิดเพลงพื้นหลัง'}
+      </button>
+      {on && (
+        <iframe
+          key={kick}
+          className="bgm-frame"
+          title="เพลงพื้นหลัง"
+          allow="autoplay; encrypted-media"
+          src={`https://www.youtube.com/embed/${BG_VIDEO_ID}?autoplay=1&loop=1&playlist=${BG_VIDEO_ID}`}
+        />
+      )}
+    </div>
+  );
+}
+
+/* ======================= ภาพพื้นหลังตามหน้า ======================= */
+const SCENE_OF_TAB = { pre: 'pre', content: 'content', post: 'post', game: 'game', score: 'score', status: 'status' };
+
+function SceneBg({ scene }) {
+  return (
+    <div
+      key={scene}
+      className="scene-bg"
+      style={{ backgroundImage: `url(${import.meta.env.BASE_URL}bg/${scene}.jpg)` }}
+    />
+  );
+}
+
 function QuizGate({ which, order, setOrder, scores, setScores, setQuizActive, onNext, nextLabel }) {
   const [started, setStarted] = useState(false);
   const questions = which === 'pre' ? PRE_QUIZ : POST_QUIZ;
   const label = which === 'pre' ? PRE_LABEL : POST_LABEL;
 
-  // 1) เลือกลำดับ
+  // 1) เริ่มทำแบบทดสอบก่อนเรียน
   if (!order) {
     return (
       <div className="card">
-        <h3>เลือกลำดับการทำแบบทดสอบ</h3>
-        <p className="muted">จะทำก่อนเรียนก่อน หรือหลังเรียนก่อนก็ได้ เมื่อเลือกแล้วจะเปลี่ยนไม่ได้</p>
-        <div className="order-grid">
-          <button className="order-card blue" onClick={() => setOrder('pre')}>
-            <span className="order-icon">📝</span>
-            <b>ทำก่อนเรียนก่อน</b>
-            <small>วัดความรู้เดิม แล้วค่อยเรียน</small>
-          </button>
-          <button className="order-card purple" onClick={() => setOrder('post')}>
-            <span className="order-icon">📖</span>
-            <b>ทำหลังเรียนก่อน</b>
-            <small>อ่านเนื้อหาก่อน แล้วค่อยวัดผล</small>
+        <h3>แบบทดสอบก่อนเรียน</h3>
+        <p className="muted">วัดความรู้เดิมก่อนเริ่มเรียน</p>
+        <div className="center">
+          <button className="btn primary wide" onClick={() => setOrder('pre')}>
+            เริ่มทำแบบทดสอบก่อนเรียน 📝
           </button>
         </div>
       </div>
