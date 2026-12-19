@@ -14,7 +14,6 @@ const SUBS = [
   ['econ', '💰', 'นโยบายเศรษฐกิจ'],
   ['problems', '🛠️', 'แก้ปัญหาน้ำเน่าเสียในคลองแสนแสบ'],
   ['slides', '📊', 'สไลด์'],
-  ['extra', '➕', 'เพิ่มเติม'],
 ];
 
 const PRE_LABEL = 'แบบทดสอบก่อนเรียน';
@@ -55,6 +54,7 @@ export default function App() {
   const [order, setOrder] = useState(() => load('nb_order', null));
   const [scores, setScores] = useState(() => load('nb_scores', { pre: null, post: null }));
   const [saved, setSaved] = useState(() => load('nb_saved', null));
+  const [postSlidesSeen, setPostSlidesSeen] = useState(false);
 
   useEffect(() => localStorage.setItem('nb_user', JSON.stringify(user)), [user]);
   useEffect(() => localStorage.setItem('nb_order', JSON.stringify(order)), [order]);
@@ -72,17 +72,12 @@ export default function App() {
   // ไปหน้าอื่น (ปิดการเปลี่ยนหน้าระหว่างทำแบบทดสอบ)
   function go(nextTab, nextSub = 'econ') {
     if (quizActive) return;
-    if (nextTab === 'post') {
-      setTab('content');
-      setSub('extra');
-      return;
-    }
     setTab(nextTab);
     setSub(nextSub);
   }
 
   // ขั้นตอนปัจจุบันสำหรับแถบความคืบหน้า
-  const stepIndex = tab === 'pre' ? 0 : tab === 'content' && sub === 'extra' ? 2 : tab === 'content' ? 1 : tab === 'post' ? 2 : 3;
+  const stepIndex = tab === 'pre' ? 0 : tab === 'content' ? 1 : tab === 'post' ? 2 : 3;
 
   return (
     <div className="page">
@@ -130,7 +125,7 @@ export default function App() {
           <button
             key={key}
             disabled={quizActive}
-            className={(tab === key || (key === 'post' && tab === 'content' && sub === 'extra')) ? 'tab on' : 'tab'}
+            className={tab === key ? 'tab on' : 'tab'}
             onClick={() => go(key)}
           >
             <span>{icon}</span> {label}
@@ -165,7 +160,11 @@ export default function App() {
           />
         )}
 
-        {tab === 'post' && (
+        {tab === 'post' && !postSlidesSeen && (
+          <PostSlides onNext={() => setPostSlidesSeen(true)} />
+        )}
+
+        {tab === 'post' && postSlidesSeen && (
           <QuizGate
             which="post"
             order={order}
@@ -286,15 +285,15 @@ function QuizGate({ which, order, setOrder, scores, setScores, setQuizActive, on
   const questions = which === 'pre' ? PRE_QUIZ : POST_QUIZ;
   const label = which === 'pre' ? PRE_LABEL : POST_LABEL;
 
-  // 1) เริ่มทำแบบทดสอบก่อนเรียน
+  // 1) เริ่มทำแบบทดสอบ (ตามชุดที่เปิดอยู่)
   if (!order) {
     return (
       <div className="card">
-        <h3>แบบทดสอบก่อนเรียน</h3>
-        <p className="muted">วัดความรู้เดิมก่อนเริ่มเรียน</p>
+        <h3>{label}</h3>
+        <p className="muted">{which === 'pre' ? 'วัดความรู้เดิมก่อนเริ่มเรียน' : 'วัดผลหลังเรียนจบแล้ว'}</p>
         <div className="center">
-          <button className="btn primary wide" onClick={() => setOrder('pre')}>
-            เริ่มทำแบบทดสอบก่อนเรียน 📝
+          <button className="btn primary wide" onClick={() => setOrder(which)}>
+            เริ่มทำ{label} {which === 'pre' ? '📝' : '✅'}
           </button>
         </div>
       </div>
@@ -568,28 +567,43 @@ function Content({ sub, setSub, quizActive, order, setOrder, scores, setScores, 
         </section>
       )}
 
-      {sub === 'extra' && (
-        <>
-          <QuizGate
-            which="post"
-            order={order}
-            setOrder={setOrder}
-            scores={scores}
-            setScores={setScores}
-            setQuizActive={setQuizActive}
-          />
-          <section className="card">
-            <SectionTitle icon="➕" title="เพิ่มเติม" />
-            {EXTRA.map((item) => (
-              <article key={item.title} className="topic t0">
-                <h4>{item.title}</h4>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </section>
-        </>
-      )}
     </div>
+  );
+}
+
+/* ======================= สไลด์ (ใช้ร่วมกัน) ======================= */
+function SlideEmbed() {
+  const deck = SLIDES[0];
+  return (
+    <>
+      <div className="slide-frame">
+        <iframe
+          title={deck.title}
+          src={`https://drive.google.com/file/d/${deck.id}/preview`}
+          allow="autoplay"
+          allowFullScreen
+        />
+      </div>
+      <p className="center">
+        <a href={`https://drive.google.com/file/d/${deck.id}/view`} target="_blank" rel="noreferrer">
+          เปิดสไลด์ในแท็บใหม่ ↗
+        </a>
+      </p>
+    </>
+  );
+}
+
+function PostSlides({ onNext }) {
+  return (
+    <section className="card">
+      <SectionTitle icon="📊" title="ทบทวนสไลด์ก่อนทำแบบทดสอบหลังเรียน" />
+      <SlideEmbed />
+      <div className="center">
+        <button className="btn primary wide" onClick={onNext}>
+          ไปหน้าทำแบบทดสอบหลังเรียน →
+        </button>
+      </div>
+    </section>
   );
 }
 
