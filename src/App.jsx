@@ -53,8 +53,6 @@ export default function App() {
   const [order, setOrder] = useState(() => load('nb_order', null));
   const [scores, setScores] = useState(() => load('nb_scores', { pre: null, post: null }));
   const [saved, setSaved] = useState(() => load('nb_saved', null));
-  const [postSlidesSeen, setPostSlidesSeen] = useState(false);
-  const [postReady, setPostReady] = useState(false);
 
   useEffect(() => localStorage.setItem('nb_user', JSON.stringify(user)), [user]);
   useEffect(() => localStorage.setItem('nb_order', JSON.stringify(order)), [order]);
@@ -149,6 +147,7 @@ export default function App() {
 
         {tab === 'content' && (
           <Content
+            onGoPost={() => go('post')}
             sub={sub}
             setSub={(s) => !quizActive && setSub(s)}
             quizActive={quizActive}
@@ -160,23 +159,7 @@ export default function App() {
           />
         )}
 
-        {tab === 'post' && !postSlidesSeen && (
-          <PostSlides onNext={() => setPostSlidesSeen(true)} />
-        )}
-
-        {tab === 'post' && postSlidesSeen && !postReady && (
-          <div className="card">
-            <h3>แบบทดสอบหลังเรียน</h3>
-            <p className="muted">วัดผลหลังเรียนจบแล้ว</p>
-            <div className="center">
-              <button className="btn primary wide" onClick={() => setPostReady(true)}>
-                เริ่มทำแบบทดสอบหลังเรียน ✅
-              </button>
-            </div>
-          </div>
-        )}
-
-        {tab === 'post' && postSlidesSeen && postReady && (
+        {tab === 'post' && (
           <QuizGate
             which="post"
             order={order}
@@ -511,7 +494,7 @@ function ResultCard({ label, score, total, compact, onNext, nextLabel }) {
 }
 
 /* ======================= Content ======================= */
-function Content({ sub, setSub, quizActive, order, setOrder, scores, setScores, setQuizActive }) {
+function Content({ sub, setSub, quizActive, order, setOrder, scores, setScores, setQuizActive, onGoPost }) {
   const deck = SLIDES[0];
 
   return (
@@ -548,20 +531,12 @@ function Content({ sub, setSub, quizActive, order, setOrder, scores, setScores, 
       {sub === 'slides' && (
         <section className="card">
           <SectionTitle icon="📊" title="สื่อสไลด์นำเสนอ" />
-          <div className="slide-frame">
-            <iframe
-              key={deck.id}
-              title={deck.title}
-              src={`https://drive.google.com/file/d/${deck.id}/preview`}
-              allow="autoplay"
-              allowFullScreen
-            />
+          <SlideEmbed />
+          <div className="center">
+            <button className="btn primary wide" onClick={onGoPost}>
+              ไปหน้าทำแบบทดสอบหลังเรียน →
+            </button>
           </div>
-          <p className="center">
-            <a href={`https://drive.google.com/file/d/${deck.id}/view`} target="_blank" rel="noreferrer">
-              เปิดสไลด์ในแท็บใหม่ ↗
-            </a>
-          </p>
         </section>
       )}
 
