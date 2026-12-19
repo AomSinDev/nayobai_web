@@ -600,3 +600,70 @@ h1, h2, h3, h4 { font-family: 'Trirong', serif; letter-spacing: 0.3px; }
   font-size: 18px;
   box-shadow: 0 3px 8px -3px #00000080;
 }
+
+/* ===================== หน้าสำหรับครู ===================== */
+.teacher { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+.teacher-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(180deg, #2b1d12, #3d2716);
+  border: 1px solid #c9a227; border-radius: 16px;
+  padding: 16px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+}
+.teacher-title { display: flex; align-items: center; gap: 12px; }
+.teacher-title span { font-size: 36px; }
+.teacher-title h2 { color: #f3d27a; font-family: 'Trirong', serif; font-size: 24px; }
+.teacher-title p { color: #ead9b4; font-size: 14px; margin-top: 2px; }
+.teacher-top .btn { background: #fbf4df; color: #7a2418; border: 1px solid #c9a227; }
+
+.teacher-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin-bottom: 18px;
+}
+.teacher-stats .stat {
+  border-radius: 14px; padding: 16px 18px;
+  border: 1px solid #d9b966; box-shadow: 0 8px 18px -12px rgba(43, 29, 18, 0.5);
+}
+.stat small { display: block; font-size: 14px; color: #5a4630; }
+.stat b { display: block; font-size: 34px; font-family: 'Trirong', serif; color: #4a2611; margin-top: 4px; }
+.stat.s1 { background: #f6e7c1; }
+.stat.s2 { background: #fbe9d7; }
+.stat.s3 { background: #f1dfc4; }
+.stat.s4 { background: #e7efd6; }
+
+.teacher-filters {
+  display: grid; grid-template-columns: 220px 1fr; gap: 14px; margin-bottom: 16px;
+}
+.teacher-filters label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #5a4630; }
+.teacher-filters select, .teacher-filters input {
+  font-family: 'Trirong', serif; font-size: 16px; padding: 10px 12px;
+  border: 1px solid #d9b966; border-radius: 10px; background: #fffaf0; color: var(--ink);
+}
+.teacher-filters input:focus, .teacher-filters select:focus { outline: 2px solid #c9a227; }
+
+.teacher-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid #d9b966; }
+.teacher-table { width: 100%; border-collapse: collapse; font-size: 16px; background: #fffdf6; }
+.teacher-table th {
+  background: #7a2418; color: #fff6dc; text-align: left;
+  padding: 12px 14px; font-family: 'Trirong', serif; font-weight: 700; white-space: nowrap;
+}
+.teacher-table td { padding: 11px 14px; border-top: 1px solid #efe2bf; white-space: nowrap; }
+.teacher-table tbody tr:nth-child(even) { background: #fbf4df; }
+.teacher-table tbody tr:hover { background: #f6e7c1; }
+
+.pill {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; border: 1px solid transparent;
+}
+.pill-done { background: #dff0d8; color: #2d6a2d; border-color: #9cc98f; }
+.pill-wait { background: #fff1c2; color: #8a5a00; border-color: #e0c270; }
+.pill-none { background: #eee; color: #666; border-color: #ccc; }
+
+.teacher-error {
+  background: #fde8e4; color: #8a1f14; border: 1px solid #e3a59b;
+  padding: 10px 14px; border-radius: 10px; margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  .teacher-filters { grid-template-columns: 1fr; }
+  .teacher-table { font-size: 14px; }
+}
