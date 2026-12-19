@@ -451,3 +451,69 @@ h4 { font-size: 17px; margin-bottom: 6px; }
   .stepper::before { left: 30px; right: 30px; }
   .step-label { font-size: 11px; }
 }
+
+/* ===================== ธีมรัชกาลที่ 3 (ลายรดน้ำ ชาด ทอง) ===================== */
+:root {
+  --blue: #7a2418;        /* ชาด */
+  --blue-2: #b5572a;
+  --teal: #1f5c4a;        /* เขียวไทย */
+  --orange: #b8860b;      /* ทอง */
+  --purple: #4a2c5e;
+  --ink: #2b1d12;         /* ลายรดน้ำดำ */
+  --muted: #6e5a45;
+  --line: #d9b966;        /* ทองลาย */
+  --shadow: 0 12px 28px -14px rgba(43, 29, 18, 0.45);
+}
+
+body {
+  font-family: 'Trirong', 'Prompt', serif;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(45deg, rgba(201, 162, 39, 0.05) 0 2px, transparent 2px 14px),
+    radial-gradient(circle at 50% 0%, #f8edd0 0%, #efdcae 70%, #e6cd92 100%);
+}
+
+h1, h2, h3, h4 { font-family: 'Trirong', serif; letter-spacing: 0.3px; }
+
+.top {
+  background: linear-gradient(180deg, #2b1d12, #3d2716);
+  border-bottom: 3px double #c9a227;
+  box-shadow: 0 6px 18px -10px rgba(43, 29, 18, 0.7);
+}
+.brand h1 { color: #f3d27a; text-shadow: 0 1px 0 #00000055; }
+.brand p { color: #ead9b4; }
+.brand-icon { background: linear-gradient(135deg, #b5572a, #7a2418); border: 1px solid #c9a227; }
+
+.tab, .subtab {
+  background: #fbf4df;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-family: 'Trirong', serif;
+  font-weight: 600;
+}
+.tab.on, .subtab.on {
+  background: linear-gradient(180deg, #b5572a, #7a2418);
+  color: #fff6dc;
+  border-color: #c9a227;
+  box-shadow: 0 8px 18px -10px #7a2418;
+}
+
+.card {
+  background: #fdf7e4;
+  border: 1px solid var(--line);
+  outline: 1px solid #fbf4df;
+  outline-offset: -6px;
+  box-shadow: var(--shadow);
+}
+
+.btn, .save {
+  background: linear-gradient(180deg, #b5572a, #7a2418);
+  color: #fff6dc;
+  border: 1px solid #c9a227;
+  font-family: 'Trirong', serif;
+}
+
+.topic { background: #fbf4df; border: 1px solid var(--line); }
+.topic-no { background: #7a2418; color: #f3d27a; }
+
+.slide-frame { border: 2px solid #c9a227; border-radius: 10px; overflow: hidden; }
