@@ -531,4 +531,24 @@ h1, h2, h3, h4 { font-family: 'Trirong', serif; letter-spacing: 0.3px; }
   box-shadow: var(--shadow);
   cursor: pointer;
 }
-.bgm-frame { position: absolute; width: 1px; height: 1px; opacity: 0; border: 0; pointer-events: none; }
+.bgm-frame { position: fixed; width: 1px; height: 1px; opacity: 0; border: 0; pointer-events: none; left: 0; bottom: 0; }
+
+/* ภาพพื้นหลังตามหน้า */
+.scene-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  animation: sceneFade 0.9s ease;
+}
+.scene-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(253, 247, 228, 0.86), rgba(253, 247, 228, 0.92));
+}
+@keyframes sceneFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
