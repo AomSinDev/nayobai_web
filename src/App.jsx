@@ -80,6 +80,7 @@ export default function App() {
 
   return (
     <div className="page">
+      <BgMusic />
       <header className="top">
         <div className="brand">
           <span className="brand-icon">📚</span>
@@ -234,27 +235,41 @@ function Login({ onLogin }) {
 }
 
 /* ======================= Quiz gate (order + intro + quiz + result) ======================= */
+const BG_VIDEO_ID = 'OwwIloH7Ppk';
+
+function BgMusic() {
+  const [on, setOn] = useState(false);
+  return (
+    <div className="bgm">
+      <button className="bgm-btn" onClick={() => setOn((v) => !v)}>
+        {on ? '🔇 ปิดเพลงพื้นหลัง' : '🎵 เปิดเพลงพื้นหลัง'}
+      </button>
+      {on && (
+        <iframe
+          className="bgm-frame"
+          title="เพลงพื้นหลัง"
+          allow="autoplay; encrypted-media"
+          src={`https://www.youtube.com/embed/${BG_VIDEO_ID}?autoplay=1&loop=1&playlist=${BG_VIDEO_ID}`}
+        />
+      )}
+    </div>
+  );
+}
+
 function QuizGate({ which, order, setOrder, scores, setScores, setQuizActive, onNext, nextLabel }) {
   const [started, setStarted] = useState(false);
   const questions = which === 'pre' ? PRE_QUIZ : POST_QUIZ;
   const label = which === 'pre' ? PRE_LABEL : POST_LABEL;
 
-  // 1) เลือกลำดับ
+  // 1) เริ่มทำแบบทดสอบก่อนเรียน
   if (!order) {
     return (
       <div className="card">
-        <h3>เลือกลำดับการทำแบบทดสอบ</h3>
-        <p className="muted">จะทำก่อนเรียนก่อน หรือหลังเรียนก่อนก็ได้ เมื่อเลือกแล้วจะเปลี่ยนไม่ได้</p>
-        <div className="order-grid">
-          <button className="order-card blue" onClick={() => setOrder('pre')}>
-            <span className="order-icon">📝</span>
-            <b>ทำก่อนเรียนก่อน</b>
-            <small>วัดความรู้เดิม แล้วค่อยเรียน</small>
-          </button>
-          <button className="order-card purple" onClick={() => setOrder('post')}>
-            <span className="order-icon">📖</span>
-            <b>ทำหลังเรียนก่อน</b>
-            <small>อ่านเนื้อหาก่อน แล้วค่อยวัดผล</small>
+        <h3>แบบทดสอบก่อนเรียน</h3>
+        <p className="muted">วัดความรู้เดิมก่อนเริ่มเรียน</p>
+        <div className="center">
+          <button className="btn primary wide" onClick={() => setOrder('pre')}>
+            เริ่มทำแบบทดสอบก่อนเรียน 📝
           </button>
         </div>
       </div>
