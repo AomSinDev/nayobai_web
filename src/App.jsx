@@ -61,7 +61,14 @@ export default function App() {
   useEffect(() => localStorage.setItem('nb_scores', JSON.stringify(scores)), [scores]);
   useEffect(() => localStorage.setItem('nb_saved', JSON.stringify(saved)), [saved]);
 
-  if (!user) return <Login onLogin={setUser} />;
+  if (!user)
+    return (
+      <>
+        <SceneBg scene="login" />
+        <BgMusic />
+        <Login onLogin={setUser} />
+      </>
+    );
 
   // ไปหน้าอื่น (ปิดการเปลี่ยนหน้าระหว่างทำแบบทดสอบ)
   function go(nextTab, nextSub = 'econ') {
@@ -80,6 +87,7 @@ export default function App() {
 
   return (
     <div className="page">
+      <SceneBg scene={SCENE_OF_TAB[tab] ?? 'login'} />
       <BgMusic />
       <header className="top">
         <div className="brand">
@@ -238,21 +246,40 @@ function Login({ onLogin }) {
 const BG_VIDEO_ID = 'OwwIloH7Ppk';
 
 function BgMusic() {
-  const [on, setOn] = useState(false);
+  const [kick, setKick] = useState(0);
+
+  useEffect(() => {
+    // เบราว์เซอร์จะยอมให้มีเสียงหลังจากผู้ใช้คลิกหรือกดปุ่มครั้งแรกเท่านั้น จึงเริ่มเล่นใหม่ตอนนั้น
+    const onFirstInput = () => setKick((k) => k + 1);
+    window.addEventListener('pointerdown', onFirstInput, { once: true });
+    window.addEventListener('keydown', onFirstInput, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', onFirstInput);
+      window.removeEventListener('keydown', onFirstInput);
+    };
+  }, []);
+
   return (
-    <div className="bgm">
-      <button className="bgm-btn" onClick={() => setOn((v) => !v)}>
-        {on ? '🔇 ปิดเพลงพื้นหลัง' : '🎵 เปิดเพลงพื้นหลัง'}
-      </button>
-      {on && (
-        <iframe
-          className="bgm-frame"
-          title="เพลงพื้นหลัง"
-          allow="autoplay; encrypted-media"
-          src={`https://www.youtube.com/embed/${BG_VIDEO_ID}?autoplay=1&loop=1&playlist=${BG_VIDEO_ID}`}
-        />
-      )}
-    </div>
+    <iframe
+      key={kick}
+      className="bgm-frame"
+      title="เพลงพื้นหลัง"
+      allow="autoplay; encrypted-media"
+      src={`https://www.youtube.com/embed/${BG_VIDEO_ID}?autoplay=1&loop=1&playlist=${BG_VIDEO_ID}`}
+    />
+  );
+}
+
+/* ======================= ภาพพื้นหลังตามหน้า ======================= */
+const SCENE_OF_TAB = { pre: 'pre', content: 'content', post: 'post', game: 'game', score: 'score', status: 'status' };
+
+function SceneBg({ scene }) {
+  return (
+    <div
+      key={scene}
+      className="scene-bg"
+      style={{ backgroundImage: `url(${import.meta.env.BASE_URL}bg/${scene}.jpg)` }}
+    />
   );
 }
 
