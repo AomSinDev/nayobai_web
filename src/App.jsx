@@ -96,7 +96,17 @@ export default function App() {
               ชั้น {user.cls} · เลขที่ {user.no}
             </small>
           </div>
-          <button className="logout" disabled={quizActive} onClick={() => setUser(null)}>
+          <button
+            className="logout"
+            disabled={quizActive}
+            onClick={() => {
+              // ล้างข้อมูลของผู้ใช้เดิม เพื่อไม่ให้คะแนนค้างไปถึงนักเรียนคนถัดไป
+              setScores({ pre: null, post: null });
+              setOrder(null);
+              setSaved(null);
+              setUser(null);
+            }}
+          >
             ออกจากระบบ
           </button>
         </div>
@@ -731,9 +741,30 @@ function Status({ scores, saved, setSaved, user }) {
   const total = (scores.pre ?? 0) + (scores.post ?? 0);
   const maxTotal = PRE_QUIZ.length + POST_QUIZ.length;
 
-  function save() {
-    setSaved({ at: new Date().toLocaleString('th-TH'), user, scores });
-    setMsg('บันทึกข้อมูลเรียบร้อยแล้ว ✅');
+  async function save() {
+    const url = import.meta.env.VITE_SHEET_URL;
+    if (!url) {
+      setMsg('ยังไม่ได้ตั้งค่า VITE_SHEET_URL');
+      return;
+    }
+    const sentAt = new Date().toISOString();
+    const base = { sentAt, name: user.name, cls: user.cls, no: user.no };
+    const rows = [];
+    if (scores.pre !== null) rows.push({ ...base, test: 'pre', score: scores.pre, total: PRE_QUIZ.length });
+    if (scores.post !== null) rows.push({ ...base, test: 'post', score: scores.post, total: POST_QUIZ.length });
+    if (rows.length === 0) {
+      setMsg('ยังไม่มีผลสอบให้บันทึก');
+      return;
+    }
+    setMsg('กำลังบันทึก...');
+    try {
+      // Apps Script ตอบกลับแบบ cross-origin จึงใช้ no-cors (อ่านผลตอบกลับไม่ได้ ต้องตรวจในชีต)
+      await Promise.all(rows.map((r) => fetch(url, { method: 'POST', mode: 'no-cors', body: JSON.stringify(r) })));
+      setSaved({ at: new Date().toLocaleString('th-TH'), user, scores });
+      setMsg('บันทึกข้อมูลเรียบร้อยแล้ว ✅');
+    } catch {
+      setMsg('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง');
+    }
   }
 
   const checklist = [
