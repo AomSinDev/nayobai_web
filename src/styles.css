@@ -517,3 +517,18 @@ h1, h2, h3, h4 { font-family: 'Trirong', serif; letter-spacing: 0.3px; }
 .topic-no { background: #7a2418; color: #f3d27a; }
 
 .slide-frame { border: 2px solid #c9a227; border-radius: 10px; overflow: hidden; }
+
+/* เพลงพื้นหลัง */
+.bgm { position: fixed; right: 14px; bottom: 14px; z-index: 50; }
+.bgm-btn {
+  background: linear-gradient(180deg, #b5572a, #7a2418);
+  color: #fff6dc;
+  border: 1px solid #c9a227;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-family: 'Trirong', serif;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.bgm-frame { position: absolute; width: 1px; height: 1px; opacity: 0; border: 0; pointer-events: none; }
