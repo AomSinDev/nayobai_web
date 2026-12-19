@@ -11,7 +11,6 @@ const TABS = [
 ];
 
 const SUBS = [
-  ['econ', '💰', 'นโยบายเศรษฐกิจ'],
   ['problems', '🛠️', 'แก้ปัญหาน้ำเน่าเสียในคลองแสนแสบ'],
   ['slides', '📊', 'สไลด์'],
 ];
@@ -49,7 +48,7 @@ function levelOf(total) {
 export default function App() {
   const [user, setUser] = useState(() => load('nb_user', null));
   const [tab, setTab] = useState('pre');
-  const [sub, setSub] = useState('econ');
+  const [sub, setSub] = useState('problems');
   const [quizActive, setQuizActive] = useState(false);
   const [order, setOrder] = useState(() => load('nb_order', null));
   const [scores, setScores] = useState(() => load('nb_scores', { pre: null, post: null }));
@@ -71,7 +70,7 @@ export default function App() {
     );
 
   // ไปหน้าอื่น (ปิดการเปลี่ยนหน้าระหว่างทำแบบทดสอบ)
-  function go(nextTab, nextSub = 'econ') {
+  function go(nextTab, nextSub = 'problems') {
     if (quizActive) return;
     setTab(nextTab);
     setSub(nextSub);
@@ -143,7 +142,7 @@ export default function App() {
             scores={scores}
             setScores={setScores}
             setQuizActive={setQuizActive}
-            onNext={() => go('content', 'econ')}
+            onNext={() => go('content', 'problems')}
             nextLabel="ไปอ่านเนื้อหา →"
           />
         )}
@@ -530,24 +529,10 @@ function Content({ sub, setSub, quizActive, order, setOrder, scores, setScores, 
         ))}
       </nav>
 
-      {sub === 'econ' && (
-        <section className="card">
-          <SectionTitle icon="💰" title="นโยบายด้านเศรษฐกิจ" />
-          <div className="grid2">
-            {ECON.map((item, idx) => (
-              <article key={item.title} className={`topic t${idx % 4}`}>
-                <span className="topic-no">{idx + 1}</span>
-                <h4>{item.title}</h4>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
 
       {sub === 'problems' && (
         <section className="card">
-          <SectionTitle icon="🛠️" title="นโยบายการแก้ปัญหาทางเศรษฐกิจของรัฐ" />
+          <SectionTitle icon="🛠️" title="แนวทางแก้ปัญหาน้ำเน่าเสียในคลองแสนแสบ" />
           <div className="grid2">
             {PROBLEMS.map((item, idx) => (
               <article key={item.title} className={`topic t${idx % 4}`}>
