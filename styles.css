@@ -531,7 +531,7 @@ h1, h2, h3, h4 { font-family: 'Trirong', serif; letter-spacing: 0.3px; }
   box-shadow: var(--shadow);
   cursor: pointer;
 }
-.bgm-frame { position: absolute; width: 1px; height: 1px; opacity: 0; border: 0; pointer-events: none; }
+.bgm-frame { position: fixed; width: 1px; height: 1px; opacity: 0; border: 0; pointer-events: none; left: 0; bottom: 0; }
 
 /* ภาพพื้นหลังตามหน้า */
 .scene-bg {

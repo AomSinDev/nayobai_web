@@ -246,35 +246,27 @@ function Login({ onLogin }) {
 const BG_VIDEO_ID = 'OwwIloH7Ppk';
 
 function BgMusic() {
-  const [on, setOn] = useState(true);
   const [kick, setKick] = useState(0);
 
   useEffect(() => {
-    // เบราว์เซอร์จะยอมให้มีเสียงหลังจากผู้ใช้คลิกหรือแตะหน้าจอครั้งแรกเท่านั้น
-    const onFirstTouch = () => setKick((k) => k + 1);
-    window.addEventListener('pointerdown', onFirstTouch, { once: true });
-    window.addEventListener('keydown', onFirstTouch, { once: true });
+    // เบราว์เซอร์จะยอมให้มีเสียงหลังจากผู้ใช้คลิกหรือกดปุ่มครั้งแรกเท่านั้น จึงเริ่มเล่นใหม่ตอนนั้น
+    const onFirstInput = () => setKick((k) => k + 1);
+    window.addEventListener('pointerdown', onFirstInput, { once: true });
+    window.addEventListener('keydown', onFirstInput, { once: true });
     return () => {
-      window.removeEventListener('pointerdown', onFirstTouch);
-      window.removeEventListener('keydown', onFirstTouch);
+      window.removeEventListener('pointerdown', onFirstInput);
+      window.removeEventListener('keydown', onFirstInput);
     };
   }, []);
 
   return (
-    <div className="bgm">
-      <button className="bgm-btn" onClick={() => setOn((v) => !v)}>
-        {on ? '🔇 ปิดเพลงพื้นหลัง' : '🎵 เปิดเพลงพื้นหลัง'}
-      </button>
-      {on && (
-        <iframe
-          key={kick}
-          className="bgm-frame"
-          title="เพลงพื้นหลัง"
-          allow="autoplay; encrypted-media"
-          src={`https://www.youtube.com/embed/${BG_VIDEO_ID}?autoplay=1&loop=1&playlist=${BG_VIDEO_ID}`}
-        />
-      )}
-    </div>
+    <iframe
+      key={kick}
+      className="bgm-frame"
+      title="เพลงพื้นหลัง"
+      allow="autoplay; encrypted-media"
+      src={`https://www.youtube.com/embed/${BG_VIDEO_ID}?autoplay=1&loop=1&playlist=${BG_VIDEO_ID}`}
+    />
   );
 }
 
