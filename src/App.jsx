@@ -212,7 +212,7 @@ function Login({ onLogin }) {
         <div className="login-hero">
           <div className="emoji">📚🏛️</div>
           <h2>คลองแสนแสบ</h2>
-          <p>บทเรียนออนไลน์ วิชาสังคมศึกษา 5 · มัธยมศึกษาปีที่ 6</p>
+          <p>บทเรียนออนไลน์ ม.4 · สังคมศึกษา</p>
         </div>
 
         {[
