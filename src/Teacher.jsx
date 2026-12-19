@@ -36,20 +36,39 @@ export default function Teacher({ onExit }) {
   const postDone = students.filter((s) => s.post !== null).length;
   const completeDone = students.filter((s) => s.status === 'ทำครบแล้ว').length;
 
+  function fmtTime(v) {
+    if (!v) return '—';
+    const d = new Date(v);
+    if (isNaN(d)) return String(v);
+    return d.toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', dateStyle: 'short', timeStyle: 'short' });
+  }
+
+  function statusClass(st) {
+    if (st === 'ทำครบแล้ว') return 'pill-done';
+    if (st === 'ยังไม่ทำ') return 'pill-none';
+    return 'pill-wait';
+  }
+
   return (
     <div className="teacher">
       <div className="teacher-top">
-        <h2>หน้าสำหรับครู</h2>
+        <div className="teacher-title">
+          <span>👩‍🏫</span>
+          <div>
+            <h2>หน้าสำหรับครู</h2>
+            <p>คลองแสนแสบ · ม.4 สังคมศึกษา</p>
+          </div>
+        </div>
         <button className="btn" onClick={onExit}>ออกจากหน้าครู</button>
       </div>
 
       {error && <p className="teacher-error">{error}</p>}
 
       <div className="teacher-stats">
-        <div className="stat"><small>ผู้เรียนทั้งหมด</small><b>{students.length}</b></div>
-        <div className="stat"><small>ทำก่อนเรียนแล้ว</small><b>{preDone}</b></div>
-        <div className="stat"><small>ทำหลังเรียนแล้ว</small><b>{postDone}</b></div>
-        <div className="stat"><small>ทำครบแล้ว</small><b>{completeDone}</b></div>
+        <div className="stat s1"><small>ผู้เรียนทั้งหมด</small><b>{students.length}</b></div>
+        <div className="stat s2"><small>ทำก่อนเรียนแล้ว</small><b>{preDone}</b></div>
+        <div className="stat s3"><small>ทำหลังเรียนแล้ว</small><b>{postDone}</b></div>
+        <div className="stat s4"><small>ทำครบแล้ว</small><b>{completeDone}</b></div>
       </div>
 
       <div className="card">
@@ -95,8 +114,8 @@ export default function Teacher({ onExit }) {
                     <td>{s.no}</td>
                     <td>{s.pre !== null ? `${s.pre}/${s.preTotal}` : '—'}</td>
                     <td>{s.post !== null ? `${s.post}/${s.postTotal}` : '—'}</td>
-                    <td>{s.status}</td>
-                    <td>{s.lastAt}</td>
+                    <td><span className={`pill ${statusClass(s.status)}`}>{s.status}</span></td>
+                    <td>{fmtTime(s.lastAt)}</td>
                   </tr>
                 ))}
               </tbody>
