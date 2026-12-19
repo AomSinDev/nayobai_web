@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Teacher from './Teacher.jsx';
 import { ECON, PROBLEMS, SLIDES, EXTRA, PRE_QUIZ, POST_QUIZ, GAME_PAIRS } from './data.js';
 
 const TABS = [
@@ -49,6 +50,7 @@ export default function App() {
   const [user, setUser] = useState(() => load('nb_user', null));
   const [tab, setTab] = useState('pre');
   const [sub, setSub] = useState('problems');
+  const [teacherMode, setTeacherMode] = useState(false);
   const [quizActive, setQuizActive] = useState(false);
   const [order, setOrder] = useState(() => load('nb_order', null));
   const [scores, setScores] = useState(() => load('nb_scores', { pre: null, post: null }));
@@ -59,11 +61,13 @@ export default function App() {
   useEffect(() => localStorage.setItem('nb_scores', JSON.stringify(scores)), [scores]);
   useEffect(() => localStorage.setItem('nb_saved', JSON.stringify(saved)), [saved]);
 
+  if (teacherMode) return <Teacher onExit={() => setTeacherMode(false)} />;
+
   if (!user)
     return (
       <>
         <SceneBg scene="login" />
-        <Login onLogin={setUser} />
+        <Login onLogin={setUser} onTeacher={() => setTeacherMode(true)} />
       </>
     );
 
@@ -196,13 +200,18 @@ function Stepper({ active }) {
 }
 
 /* ======================= Login ======================= */
-function Login({ onLogin }) {
+function Login({ onLogin, onTeacher }) {
   const [form, setForm] = useState({ name: '', cls: '', no: '' });
   const ready = form.name.trim() && form.cls.trim() && form.no.trim();
 
   function submit(e) {
     e.preventDefault();
     if (!ready) return;
+    const isAdmin = [form.name, form.cls, form.no].every((v) => v.trim().toLowerCase() === 'admin');
+    if (isAdmin) {
+      onTeacher();
+      return;
+    }
     onLogin({ name: form.name.trim(), cls: form.cls.trim(), no: form.no.trim() });
   }
 
@@ -624,8 +633,8 @@ function Game() {
 
   return (
     <section className="card">
-      <SectionTitle icon="🎮" title="คลองเเสนเเสบ" />
-      <p className="muted center">เลือกคำเหตุการณ์ซ้าย แล้วเลือกคำอธิบายที่ตรงกันทางขวา</p>
+      <SectionTitle icon="🎮" title="เกมจับคู่นโยบายรัฐ" />
+      <p className="muted center">เลือกนโยบายทางซ้าย แล้วเลือกคำอธิบายที่ตรงกันทางขวา</p>
 
       <div className="game-stats">
         <span>✅ จับคู่แล้ว {matched.length}/{GAME_PAIRS.length}</span>
