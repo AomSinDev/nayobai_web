@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 const API = import.meta.env.VITE_SHEET_URL;
+const DATABASE_URL = 'https://docs.google.com/spreadsheets/d/1c2dnnLjmI7Gbui3vSg4Xj-zsjwlkBQjjOjsibjNnLVk/edit?gid=1040479487#gid=1040479487';
 
 export default function Teacher({ onExit }) {
   const [students, setStudents] = useState([]);
@@ -59,7 +60,10 @@ export default function Teacher({ onExit }) {
             <p>คลองแสนแสบ · ม.4 สังคมศึกษา</p>
           </div>
         </div>
-        <button className="btn" onClick={onExit}>ออกจากหน้าครู</button>
+        <div className="teacher-actions">
+          <a className="btn" href={DATABASE_URL} target="_blank" rel="noreferrer">ฐานข้อมูลคะแนน ↗</a>
+          <button className="btn" onClick={onExit}>ออกจากหน้าครู</button>
+        </div>
       </div>
 
       {error && <p className="teacher-error">{error}</p>}
