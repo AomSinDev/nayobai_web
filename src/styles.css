@@ -667,3 +667,6 @@ h1, h2, h3, h4 { font-family: 'Trirong', serif; letter-spacing: 0.3px; }
   .teacher-filters { grid-template-columns: 1fr; }
   .teacher-table { font-size: 14px; }
 }
+
+.teacher-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.teacher-actions .btn { text-decoration: none; display: inline-flex; align-items: center; }
