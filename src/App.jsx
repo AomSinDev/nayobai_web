@@ -14,7 +14,10 @@ const TABS = [
 const SUBS = [
   ['problems', '🛠️', 'แก้ปัญหาน้ำเน่าเสียในคลองแสนแสบ'],
   ['slides', '📊', 'สไลด์'],
+  ['video', '🎬', 'คลิปวิดีโอ'],
 ];
+
+const VIDEO_ID = '1pFbP4gZIprT89JfDKCS2RiwZ11XTZaIh';
 
 const PRE_LABEL = 'แบบทดสอบก่อนเรียน';
 const POST_LABEL = 'แบบทดสอบหลังเรียน';
@@ -534,6 +537,25 @@ function Content({ sub, setSub, quizActive, order, setOrder, scores, setScores, 
               </article>
             ))}
           </div>
+        </section>
+      )}
+
+      {sub === 'video' && (
+        <section className="card">
+          <SectionTitle icon="🎬" title="คลิปวิดีโอประกอบบทเรียน" />
+          <div className="slide-frame">
+            <iframe
+              title="คลิปวิดีโอประกอบบทเรียน"
+              src={`https://drive.google.com/file/d/${VIDEO_ID}/preview`}
+              allow="autoplay; fullscreen"
+              allowFullScreen
+            />
+          </div>
+          <p className="center">
+            <a href={`https://drive.google.com/file/d/${VIDEO_ID}/view`} target="_blank" rel="noreferrer">
+              เปิดคลิปในแท็บใหม่ ↗
+            </a>
+          </p>
         </section>
       )}
 
